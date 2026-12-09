@@ -159,7 +159,7 @@ class Scanner:
 
                     if not is_hid:
                         appearance = advertisement.data.get(AdvertisingData.APPEARANCE)
-                        if appearance is not None and (int(appearance) >> 6) == 0x0F:
+                        if appearance is not None and ((int(appearance) >> 6) == 0x0F or int(appearance) == 0x0180):
                             is_hid = True
                 except UnicodeDecodeError as e:
                     log.debug(f"Skipping malformed BLE advertisement from {addr_str}: {e}")
